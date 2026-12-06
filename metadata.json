@@ -1,0 +1,8 @@
+{
+  "name": "LogiControl – AI Logistics Control Tower",
+  "description": "Enterprise AI Logistics Control Tower & Customer Operations Platform with real dataset analytics, role-based access, shipment tracking, and Supabase integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

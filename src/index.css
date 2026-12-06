@@ -1,0 +1,472 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Small, repeating mountain silhouettes form a blue-hour horizon. */
+.loading-mountains {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.loading-mountains--distant {
+  top: 8px;
+  height: 58px;
+  opacity: 0.62;
+}
+
+.loading-mountains--near {
+  top: 30px;
+  height: 54px;
+  opacity: 0.82;
+}
+
+.loading-mountains__track,
+.loading-verge__track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.loading-mountains--distant .loading-mountains__track {
+  animation: loading-parallax-distant 38s linear infinite;
+}
+
+.loading-mountains--near .loading-mountains__track {
+  animation: loading-parallax-near 24s linear infinite;
+}
+
+.loading-mountains__range,
+.loading-verge__range {
+  position: relative;
+  flex: 0 0 50%;
+  height: 100%;
+}
+
+.loading-mountain {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  background: linear-gradient(145deg, #245c4a, #143b38 72%);
+  clip-path: polygon(0 100%, 20% 60%, 34% 76%, 55% 20%, 69% 59%, 80% 43%, 100% 100%);
+}
+
+.loading-mountain--one { left: 0; width: 34%; height: 50px; }
+.loading-mountain--two { left: 27%; width: 31%; height: 58px; opacity: 0.86; }
+.loading-mountain--three { left: 54%; width: 30%; height: 45px; }
+.loading-mountain--four { left: 78%; width: 28%; height: 55px; opacity: 0.9; }
+
+.loading-mountains--near .loading-mountain {
+  background: linear-gradient(145deg, #1b493a, #10302f 76%);
+  clip-path: polygon(0 100%, 18% 68%, 34% 83%, 53% 34%, 68% 70%, 83% 47%, 100% 100%);
+}
+
+.loading-mountains--near .loading-mountain--near-one { left: -4%; width: 39%; height: 39px; }
+.loading-mountains--near .loading-mountain--near-two { left: 35%; width: 36%; height: 53px; opacity: 0.9; }
+.loading-mountains--near .loading-mountain--near-three { left: 68%; width: 38%; height: 44px; }
+
+/* Low grass and a few shrubs sit along the far side of the road. */
+.loading-verge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2rem;
+  height: 19px;
+  overflow: hidden;
+  border-top: 1px solid rgba(74, 128, 82, 0.35);
+  background: linear-gradient(180deg, rgba(30, 78, 51, 0.88), rgba(16, 48, 37, 0.92));
+  pointer-events: none;
+}
+
+.loading-verge__track {
+  animation: loading-parallax-verge 13s linear infinite;
+}
+
+.loading-bush {
+  position: absolute;
+  bottom: 1px;
+  display: block;
+  width: 25px;
+  height: 10px;
+  border-radius: 60% 60% 25% 25%;
+  background: radial-gradient(ellipse at 35% 35%, #4d8652 0 18%, #28603e 48%, #173f33 100%);
+  box-shadow: 0 2px 2px rgba(2, 6, 23, 0.3);
+}
+
+.loading-bush::before,
+.loading-bush::after {
+  position: absolute;
+  bottom: 2px;
+  content: '';
+  width: 13px;
+  height: 9px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.loading-bush::before { left: -5px; }
+.loading-bush::after { right: -5px; bottom: 0; }
+.loading-bush--one { left: 9%; transform: scale(0.72); }
+.loading-bush--two { left: 31%; transform: scale(1.05); }
+.loading-bush--three { left: 57%; transform: scale(0.78); }
+.loading-bush--four { left: 76%; transform: scale(0.95); }
+.loading-bush--five { left: 94%; transform: scale(0.65); }
+
+.loading-roadside-post {
+  position: absolute;
+  bottom: 1px;
+  left: 43%;
+  width: 2px;
+  height: 13px;
+  background: linear-gradient(90deg, #64748b, #cbd5e1 45%, #64748b);
+  box-shadow: 0 0 3px rgba(226, 232, 240, 0.3);
+}
+
+.loading-roadside-post::before {
+  position: absolute;
+  top: 2px;
+  left: -2px;
+  width: 6px;
+  height: 2px;
+  background: #dbeafe;
+  content: '';
+}
+
+/* Highway surface used by the shared LogiControl truck loading animation. */
+.loading-road-bed {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2rem;
+  background: linear-gradient(180deg, #28573b 0%, #17432f 100%);
+  box-shadow: inset 0 7px 12px rgba(2, 6, 23, 0.2);
+}
+
+.loading-road {
+  position: absolute;
+  left: clamp(10px, 4vw, 48px);
+  right: clamp(10px, 4vw, 48px);
+  bottom: 0;
+  height: 2rem;
+  overflow: hidden;
+  border-top: 1px solid rgba(148, 163, 184, 0.42);
+  background: linear-gradient(180deg, #263447 0%, #1b293a 24%, #111827 100%);
+  box-shadow: inset 0 5px 10px rgba(2, 6, 23, 0.35), 0 -6px 18px rgba(15, 23, 42, 0.32);
+}
+
+.loading-road__texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background: repeating-linear-gradient(
+    112deg,
+    transparent 0 18px,
+    rgba(203, 213, 225, 0.12) 18px 19px,
+    transparent 19px 37px
+  );
+}
+
+.loading-road__markings {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0 28px,
+    rgba(248, 250, 252, 0.88) 28px 54px,
+    transparent 54px 82px
+  );
+  background-size: 82px 100%;
+  animation: loading-road-scroll 820ms linear infinite;
+  filter: drop-shadow(0 0 2px rgba(226, 232, 240, 0.25));
+}
+
+.loading-truck__image {
+  position: relative;
+  width: 100%;
+}
+
+.loading-truck__image img {
+  display: block;
+}
+
+/* The overlays align with the two exposed wheel circles in the existing PNG. */
+.loading-truck__wheel {
+  position: absolute;
+  top: 69%;
+  width: 12%;
+  aspect-ratio: 1;
+  border: 1px solid #080d14;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b1119 0 59%, #05080d 62% 100%);
+  box-shadow: 0 0 0 1px rgba(203, 213, 225, 0.18), inset 0 0 3px rgba(0, 0, 0, 0.9);
+  animation: loading-truck-wheel-spin 2.35s linear infinite;
+  will-change: transform;
+}
+
+.loading-truck__wheel::before {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid #475569;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #d1d9e2 0deg 8deg, #526174 8deg 16deg);
+  box-shadow: inset 0 0 0 2px #263447;
+  content: '';
+}
+
+.loading-truck__wheel::after {
+  position: absolute;
+  inset: 37%;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1f5f9, #64748b 70%);
+  content: '';
+}
+
+.loading-truck__wheel--rear { left: 26%; }
+.loading-truck__wheel--front { left: 75%; }
+
+@keyframes loading-road-scroll {
+  from { background-position-x: 0; }
+  to { background-position-x: -82px; }
+}
+
+@keyframes loading-parallax-distant {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes loading-parallax-near {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes loading-parallax-verge {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes loading-truck-wheel-spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-mountains__track,
+  .loading-verge__track,
+  .loading-road__markings,
+  .loading-truck__wheel {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Leaflet map custom controls and popups */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  padding: 0;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.leaflet-popup-tip {
+  background: white;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Clean Custom Scrollbars for enterprise dashboard tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Authenticated Port at Blue Hour Theme:
+   Preserves all cards, tables, widgets, and form controls with their original white backgrounds and dark foregrounds,
+   while ensuring high contrast and pristine legibility for page titles and section headers directly on the dark port backdrop. */
+.authenticated-port-theme h1.text-slate-900:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"]) *),
+.authenticated-port-theme h2.text-slate-900:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"]) *),
+.authenticated-port-theme h3.text-slate-900:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"]) *) {
+  color: #f8fafc !important;
+}
+
+.authenticated-port-theme p.text-slate-500:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"]) *),
+.authenticated-port-theme span.text-slate-500:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"]) *) {
+  color: #cbd5e1 !important;
+}
+
+.authenticated-port-theme span.text-slate-600:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"], button, select) *),
+.authenticated-port-theme label.text-slate-600:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"], button, select) *) {
+  color: #e2e8f0 !important;
+}
+
+.authenticated-port-theme .border-b.border-slate-200:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"]) *),
+.authenticated-port-theme .border-slate-200:not(:is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-blue-50"], button, input, select, textarea) *) {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ==========================================================================
+   Premium Primary Button Animation System
+   - Shine Sweep: Subtle, smooth light reflection traveling across on hover
+   - Magnetic Hover: 2-3px lift with color-matched elevation glow/shadow
+   - 3D Press: Active depth press with smooth return
+   - Full accessibility, disabled state suppression, and reduced motion support
+   ========================================================================== */
+
+.btn-primary-animated {
+  position: relative;
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 200ms ease,
+              border-color 200ms ease,
+              color 200ms ease,
+              opacity 200ms ease;
+  will-change: transform, box-shadow;
+}
+
+/* 1. Shine Sweep: Smooth light reflection travelling across the button on hover */
+.btn-primary-animated::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg) translateX(0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease, transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 10;
+}
+
+/* 2. Magnetic Hover: 2-3px lift + subtle glow/shadow elevation */
+.btn-primary-animated:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none) {
+  transform: translateY(-2.5px);
+  box-shadow: 0 10px 22px -3px rgba(37, 99, 235, 0.36), 0 4px 6px -2px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary-animated:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none)::after {
+  opacity: 1;
+  transform: rotate(25deg) translateX(420%);
+}
+
+/* Color-matched glows for specific primary variant colorways */
+.btn-primary-animated[class*="from-blue"]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none),
+.btn-primary-animated[class*="shadow-cyan"]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none) {
+  box-shadow: 0 10px 24px -3px rgba(6, 182, 212, 0.42), 0 4px 8px -2px rgba(6, 182, 212, 0.22);
+}
+
+.btn-primary-animated[class*="bg-indigo"]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none) {
+  box-shadow: 0 10px 22px -3px rgba(79, 70, 229, 0.4), 0 4px 6px -2px rgba(79, 70, 229, 0.2);
+}
+
+.btn-primary-animated[class*="bg-emerald"]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none) {
+  box-shadow: 0 10px 22px -3px rgba(16, 185, 129, 0.4), 0 4px 6px -2px rgba(16, 185, 129, 0.2);
+}
+
+.btn-primary-animated[class*="bg-purple"]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none) {
+  box-shadow: 0 10px 22px -3px rgba(147, 51, 234, 0.4), 0 4px 6px -2px rgba(147, 51, 234, 0.2);
+}
+
+/* 3. 3D Press: Tactile pressed depth effect on click/active */
+.btn-primary-animated:active:not(:disabled):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.pointer-events-none) {
+  transform: translateY(1.5px) scale(0.985);
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  transition-duration: 80ms;
+}
+
+/* Keyboard focus accessibility */
+.btn-primary-animated:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Touch device protection: prevent sticky hover states */
+@media (hover: none) {
+  .btn-primary-animated:hover:not(:active) {
+    transform: none;
+    box-shadow: inherit;
+  }
+  .btn-primary-animated:hover:not(:active)::after {
+    display: none;
+  }
+}
+
+/* Disabled & loading state suppression */
+.btn-primary-animated:disabled,
+.btn-primary-animated[disabled],
+.btn-primary-animated[aria-disabled="true"],
+.btn-primary-animated.disabled,
+.btn-primary-animated.pointer-events-none {
+  transform: none !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+.btn-primary-animated:disabled::after,
+.btn-primary-animated[disabled]::after,
+.btn-primary-animated[aria-disabled="true"]::after,
+.btn-primary-animated.disabled::after,
+.btn-primary-animated.pointer-events-none::after {
+  display: none !important;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary-animated,
+  .btn-primary-animated::after {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .btn-primary-animated:hover,
+  .btn-primary-animated:active {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+data_access_requests.json
+db_check.txt
+
+.aistudio/
+
+Monitors_Logistics_Cleaned_FINAL(5).csv
+
+public/assets/aistudio/Monitors_Logistics_Cleaned_FINAL_6e523351.csv

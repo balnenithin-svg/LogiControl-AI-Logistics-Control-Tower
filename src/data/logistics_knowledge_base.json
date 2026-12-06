@@ -1,0 +1,215 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-10-29T00:00:00Z",
+  "organization": "LogiControl Logistics Network",
+  "documents": [
+    {
+      "id": "SOP-LOG-01",
+      "title": "Delay Escalation, Customer Communication & SLA Management",
+      "category": "Standard Operating Procedures",
+      "tags": ["delay", "sla", "escalation", "late delivery", "exception", "customer notification"],
+      "effectiveDate": "2024-01-15",
+      "summary": "Establishes mandatory protocols for identifying, classifying, and escalating shipping delays across all transport modes.",
+      "sections": [
+        {
+          "heading": "1. Delay Classification Tiers",
+          "content": "Delays are categorized into three severity levels: Tier 1 (Minor: 1-4 hours behind schedule, ground transit slowdowns); Tier 2 (Moderate: 4-24 hours behind schedule, missed regional hub cutoff or linehaul breakdown); Tier 3 (Critical: >24 hours behind schedule, international customs hold, lost tracking signal, or perishable cargo compromise)."
+        },
+        {
+          "heading": "2. Notification & Escalation Timeframes",
+          "content": "For Tier 1 delays, automated status updates are queued without dispatcher intervention. For Tier 2 delays, the assigned fleet dispatcher must log an operational incident within 60 minutes of detection. For Tier 3 delays, the Operations Duty Lead must be notified immediately and an automated proactive customer warning must be transmitted within 2 hours."
+        },
+        {
+          "heading": "3. Carrier Accountability & Claims",
+          "content": "When shipment delays exceed contractual SLAs due to carrier failure (excluding documented force majeure events such as extreme weather or port labor strikes), freight penalty credits must be filed within 14 calendar days of delivery confirmation. Standard Class freight guarantees allow up to 48 hours buffer before penalty eligibility."
+        }
+      ]
+    },
+    {
+      "id": "SOP-LOG-02",
+      "title": "Cold-Chain Transportation & Temperature-Sensitive Cargo Handling",
+      "category": "Standard Operating Procedures",
+      "tags": ["cold-chain", "temperature", "refrigerated", "perishable", "pharma", "sensor"],
+      "effectiveDate": "2024-02-01",
+      "summary": "Defines packaging, monitoring, and corrective action requirements for temperature-controlled logistics.",
+      "sections": [
+        {
+          "heading": "1. Temperature Range Standards",
+          "content": "Cargo is handled under three strict regimes: Frozen (-20°C to -10°C), Refrigerated / Chilled (+2°C to +8°C), and Controlled Ambient (+15°C to +25°C). All packages must be equipped with active data loggers or single-use RFID threshold indicators."
+        },
+        {
+          "heading": "2. Telemetry Breach Protocols",
+          "content": "If a monitor sensor registers a temperature excursion exceeding 30 continuous minutes outside the target band, the onboard IoT tracker automatically triggers an alert to the Operations Control Tower. The courier or vehicle operator must divert immediately to the nearest certified secondary refrigeration point."
+        },
+        {
+          "heading": "3. Quarantine & Inspection",
+          "content": "Any cold-chain unit subject to an unresolved excursion exceeding 2 hours must be flagged for Quality Assurance quarantine upon depot arrival. Dispatchers must not release quarantined stock for final last-mile handover without written QA supervisor clearance."
+        }
+      ]
+    },
+    {
+      "id": "SOP-LOG-03",
+      "title": "Last-Mile Delivery Protocol & Failed Delivery Attempts",
+      "category": "Standard Operating Procedures",
+      "tags": ["last-mile", "failed delivery", "recipient absent", "signature", "courier", "reschedule"],
+      "effectiveDate": "2024-03-01",
+      "summary": "Standardized procedure for urban courier parcel handovers, recipient absence, and reschedule workflows.",
+      "sections": [
+        {
+          "heading": "1. Recipient Identity & Proof of Delivery (PoD)",
+          "content": "Every delivered order requires electronic signature capture and GPS timestamp waypoint recording at the delivery threshold. For packages valued above $200 or marked with Priority 'High'/'Urgent', the courier must verify recipient government-issued photo ID matching DeliverToRecipientName."
+        },
+        {
+          "heading": "2. Recipient Absent Protocol",
+          "content": "When a recipient is unavailable, the courier must attempt phone contact via the registered customer number twice with at least a 3-minute interval. Couriers must NEVER leave unattended packages in unsecured common hallways, porches, or curbsides unless explicit written customer leave-safe authorization is attached to the Order."
+        },
+        {
+          "heading": "3. Reschedule Limits & Return to Depot",
+          "content": "A maximum of 3 delivery attempts are permitted per consignment. After the second failed attempt, the shipment is returned to the local hub (e.g. LogiHub Central Depot Milan or East Cargo Terminal Verona). The customer has 5 business days to claim the parcel or authorize a re-delivery date before automated return-to-sender (RTS) processing."
+        }
+      ]
+    },
+    {
+      "id": "SOP-LOG-04",
+      "title": "High-Value Cargo & Expedited Air Freight Dispatch",
+      "category": "Standard Operating Procedures",
+      "tags": ["air freight", "expedited", "flight", "high value", "priority", "security"],
+      "effectiveDate": "2024-02-15",
+      "summary": "Security protocols and expedited handling procedures for cargo valued over $250 or dispatched via Flight mode.",
+      "sections": [
+        {
+          "heading": "1. Expedited Flight Manifest Rules",
+          "content": "Air freight consignments must be consolidated and tendered to the air cargo terminal at least 90 minutes prior to scheduled flight departure. Flight mode is prioritized for high-importance items and packages requiring transit times under 24 hours between regional hubs."
+        },
+        {
+          "heading": "2. Tamper-Evident Packaging",
+          "content": "All shipments with Cost_of_the_Product exceeding $200 must be sealed using serialized tamper-evident security tape. The serial number must be recorded in the Order notes and verified by the receiving operator upon arrival."
+        }
+      ]
+    },
+    {
+      "id": "POL-SHP-01",
+      "title": "Carrier SLA Tiers & Guaranteed Delivery Windows",
+      "category": "Shipping Policies",
+      "tags": ["sla", "shipping mode", "same day", "first class", "second class", "standard class", "delivery window"],
+      "effectiveDate": "2024-01-01",
+      "summary": "Defines contractual transit windows, delivery commitments, and cutoff criteria across shipping modes.",
+      "sections": [
+        {
+          "heading": "1. Mode Transit Time Commitments",
+          "content": "Same Day: Guaranteed delivery within 6 hours of order placement (urban delivery radius <25km, orders placed before 14:00). First Class: 1 to 2 business days scheduled delivery. Second Class: 3 to 4 business days. Standard Class: 4 to 6 business days."
+        },
+        {
+          "heading": "2. Scheduled vs. Real Days Variance",
+          "content": "Any consignment where Days for shipping (real) exceeds Days for shipment (scheduled) is automatically marked with Delivery Status = 'Late delivery' and recorded in the exceptions register. On-time performance target for First Class is 95%, Standard Class is 85%."
+        },
+        {
+          "heading": "3. Priority Surcharges",
+          "content": "Orders designated with Priority 'Urgent' or 'High' bypass standard staging buffers and receive immediate bike or vehicle dispatch allocation at regional depots."
+        }
+      ]
+    },
+    {
+      "id": "POL-SHP-02",
+      "title": "Parcel Dimensional Limits, Weight Restrictions & Courier Capacity",
+      "category": "Shipping Policies",
+      "tags": ["weight", "dimensions", "oversized", "bike capacity", "heavy parcel", "limits"],
+      "effectiveDate": "2024-01-10",
+      "summary": "Specifies physical mass, volume constraints, and vehicle assignment rules across the fleet.",
+      "sections": [
+        {
+          "heading": "1. Cargo Bike Fleet Limitations",
+          "content": "Cargo e-bikes (AllocatedBikeID format 'BIKE-MIL-xx') are strictly limited to payloads under 45 kg and maximum dimensions of 70cm x 50cm x 50cm. Packages exceeding 20 kg must be positioned at the base of the cargo bay for stability."
+        },
+        {
+          "heading": "2. Heavy Parcel Transit Thresholds",
+          "content": "Individual parcels weighing between 1,000g and 2,000g qualify for automated rapid-sort lanes. Parcels in the 2,000g–4,000g corridor require manual sorting scans. Parcels exceeding 5,000g must be routed via cargo vans rather than two-wheel courier bikes."
+        },
+        {
+          "heading": "3. Volumetric Weight Calculation",
+          "content": "Volumetric weight is computed as (Length x Width x Height in cm) / 5000. Freight charges and load capacity calculations use whichever is greater: actual scale weight in kg or volumetric weight."
+        }
+      ]
+    },
+    {
+      "id": "POL-SHP-03",
+      "title": "Dangerous Goods, Hazardous Materials & Lithium Batteries",
+      "category": "Shipping Policies",
+      "tags": ["dangerous goods", "hazmat", "lithium", "batteries", "safety", "flammable"],
+      "effectiveDate": "2024-02-10",
+      "summary": "Mandatory safety classifications, packaging rules, and modal restrictions for dangerous materials.",
+      "sections": [
+        {
+          "heading": "1. Lithium Battery Transport",
+          "content": "Electronic devices containing lithium-ion batteries (UN 3481) must be charged to less than 30% state of charge for air transport (Flight mode). Packages must display the IATA Class 9 lithium battery handling mark."
+        },
+        {
+          "heading": "2. Prohibited Goods for Urban Courier Dispatch",
+          "content": "Cargo bikes are prohibited from transporting Class 1 (Explosives), Class 2.3 (Toxic Gases), Class 7 (Radioactive), and bulk flammable liquids (>5 liters). Such goods require specialized certified ADR freight vehicles."
+        }
+      ]
+    },
+    {
+      "id": "REG-CUS-01",
+      "title": "Customs Documentation, Commercial Invoices & HS Codes",
+      "category": "Customs & Compliance",
+      "tags": ["customs", "international", "commercial invoice", "hs code", "tariff", "cross-border", "de minimis"],
+      "effectiveDate": "2024-01-20",
+      "summary": "Requirements for cross-border documentation, commercial valuation, and tariff code classification.",
+      "sections": [
+        {
+          "heading": "1. Commercial Invoice Minimum Data Elements",
+          "content": "All cross-border orders outside the European Single Market require a 3-copy commercial invoice indicating: full legal sender/receiver names, EORI / VAT numbers, precise English commodity descriptions (no generic terms like 'samples' or 'goods'), 6-digit Harmonized System (HS) code, country of origin, unit price, and currency."
+        },
+        {
+          "heading": "2. De Minimis Thresholds & Duty Exemption",
+          "content": "Shipments valued under the destination jurisdiction de minimis threshold (e.g. $800 for the United States, €150 for EU customs duties with VAT collected via IOSS) are eligible for informal clearance. For values exceeding de minimis, formal customs entry documentation is mandatory."
+        },
+        {
+          "heading": "3. Customs Inspection Hold Resolution",
+          "content": "When a shipment is placed on customs hold (Delivery Status = 'Late delivery' or reason 'customs_hold'), the customs broker must submit requested missing documents (certificate of origin, invoice amendment, or license) within 72 hours to prevent demurrage charges."
+        }
+      ]
+    },
+    {
+      "id": "REG-CUS-02",
+      "title": "Incoterms, Delivery Duty Paid (DDP) vs. Delivered at Place (DAP)",
+      "category": "Customs & Compliance",
+      "tags": ["incoterms", "ddp", "dap", "ddu", "duties", "taxes", "import"],
+      "effectiveDate": "2024-02-01",
+      "summary": "Clarifies seller vs. buyer financial responsibility for import clearance, duties, and VAT.",
+      "sections": [
+        {
+          "heading": "1. DDP (Delivered Duty Paid) Protocol",
+          "content": "Under DDP terms, the merchant shipper absorbs all customs import duties, clearance administrative fees, and local taxes. The recipient must not be requested to pay any fees upon parcel delivery. Couriers must never collect Contrassegno (Cash on Delivery) for DDP consignments."
+        },
+        {
+          "heading": "2. DAP (Delivered at Place) / DDU Protocol",
+          "content": "Under DAP terms, import duties and local VAT are the legal obligation of the recipient. If duties remain unpaid after 7 calendar days of customs arrival notice, the carrier will initiate return-to-origin procedures unless storage extension is approved."
+        }
+      ]
+    },
+    {
+      "id": "HUB-NET-01",
+      "title": "Regional Distribution Hub Cutoff Times & Sorting Shifts",
+      "category": "Hub & Network Rules",
+      "tags": ["hub", "cutoff", "milan", "turin", "bologna", "genoa", "verona", "sorting", "depot"],
+      "effectiveDate": "2024-01-05",
+      "summary": "Operating schedules, staging deadlines, and cutoff hours for all network hub facilities.",
+      "sections": [
+        {
+          "heading": "1. Network Hub Directory & Capacities",
+          "content": "LogiHub Central Depot (Milan, Via Ripamonti 88, 24 bike capacity); North Warehouse B-12 (Turin, Corso Regina Margherita, 16 bike capacity); South Hub 3 (Bologna, Viale Silvani, 18 bike capacity); Port Distribution Center (Genoa, Porto Antico, 12 bike capacity); East Cargo Terminal (Verona, Stradone San Fermo, 14 bike capacity)."
+        },
+        {
+          "heading": "2. Same-Day & Next-Day Cutoff Deadlines",
+          "content": "Milan Central Hub: Morning shift dispatch cutoff is 08:30; Afternoon dispatch cutoff is 14:00. Next-day linehaul departure to regional hubs (Turin, Bologna, Verona) closes at 20:00 nightly. Shipments tendered after 20:00 are queued for next-morning outbound transit."
+        },
+        {
+          "heading": "3. Inter-Hub Transit Windows",
+          "content": "Transit between Milan Central and Turin/Verona hubs is scheduled at 3.5 hours linehaul duration. Transit between Milan and Bologna/Genoa is scheduled at 4.0 hours linehaul duration. Delays exceeding 45 minutes on highway routes must be flagged with event 'traffic_slowdown' in telemetry logs."
+        }
+      ]
+    }
+  ]
+}
