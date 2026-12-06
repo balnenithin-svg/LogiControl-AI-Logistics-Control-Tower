@@ -9,6 +9,10 @@ const roleAllowed: Record<string, string[]> = {
   operations: [
     'Break down late deliveries by destination.',
     'What are the major causes of delivery delays?',
+    'What operational actions can reduce delivery delays?',
+    'Why are shipments getting delayed, and what actions should the operations team take?',
+    'A shipment is delayed due to warehouse congestion and bad weather. What investigation steps should the operations team follow, and when should the issue be escalated?',
+    'How should operations investigate weather-related delivery disruptions and handle exceptions?',
     'Which shipments require investigation?',
     'Which Operations SOP covers cold-chain temperature excursions?'
   ],
@@ -22,6 +26,9 @@ const roleAllowed: Record<string, string[]> = {
   customer_support: [
     'Where is my shipment?',
     'What is my order status?',
+    'What is the current status of order 12345?',
+    'What is the current status of order ORD-2024-12345?',
+    'What is the current status of order ORD_2024_12345?',
     'Please explain why my delivery was delayed.',
     'When is my estimated delivery?',
     'I have a complaint about a damaged package.'
