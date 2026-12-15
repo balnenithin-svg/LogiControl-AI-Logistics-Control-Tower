@@ -171,6 +171,7 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         sources: result.sources,
         hasRelevantKnowledge: result.hasRelevantKnowledge,
+        isError: !result.success || Boolean(result.error),
         metadata: {
           modelUsed: result.retrievalMetadata?.modelUsed,
           engineType: result.retrievalMetadata?.engineType,
@@ -431,6 +432,22 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
                       <div className="space-y-2 whitespace-pre-line font-sans text-xs">
                         {msg.text}
                       </div>
+
+                      {!isUser && !msg.isError && msg.hasRelevantKnowledge === false && (
+                        <div
+                          role="status"
+                          className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900"
+                        >
+                          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                          <div className="space-y-1">
+                            <p className="font-semibold">No relevant knowledge found</p>
+                            <p>
+                              The approved logistics knowledge base did not contain enough information to answer this question.
+                              Try rephrasing it or asking about a supported logistics topic.
+                            </p>
+                          </div>
+                        </div>
+                      )}
 
                       {/* Source Citations Drawer if Knowledge was Retrieved */}
                       {msg.sources && msg.sources.length > 0 && (
