@@ -71,6 +71,10 @@ export function getRoleSpecificAssistantRedirect(role: string | undefined, query
     return 'I cannot answer this request because the authenticated assistant role could not be verified.';
   }
 
+  // Admins can query all assistant knowledge areas; route authentication and
+  // document access controls remain enforced outside this topic guard.
+  if (role === 'admin') return null;
+
   const intents = classifyQuestionIntents(query);
   if (intents.length === 1 && intents[0] === role) return null;
   if (intents.length === 1 && intents[0] !== 'unrelated') {

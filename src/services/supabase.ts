@@ -851,6 +851,9 @@ export async function queryLogisticsRAG(
   operationsAssistant = false
 ): Promise<RAGQueryResponse> {
   const authHeader = await getClientAuthHeader();
+  if (!authHeader) {
+    throw new Error('Authentication required. Please sign in again to submit a RAG query.');
+  }
 
   const endpoint = operationsAssistant
     ? '/api/operations/ai/rag-query'
