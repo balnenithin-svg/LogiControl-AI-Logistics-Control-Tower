@@ -1,5 +1,15 @@
 import { LocationWaypoint } from '../types/logistics';
 
+const parseCoordinate = (value: unknown): number | undefined => {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : undefined;
+  if (typeof value !== 'string' || !value.trim()) return undefined;
+
+  const normalized = value.trim();
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(normalized)) return undefined;
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : undefined;
+};
+
 /**
  * Robust helper to extract and normalize valid numeric lat/lng from LocationWaypoint or raw coordinates string.
  * Supports:
@@ -39,28 +49,14 @@ export const extractValidLocations = (locations?: any): LocationWaypoint[] => {
     let lat: number | undefined = undefined;
     let lng: number | undefined = undefined;
 
-    if (typeof loc.lat === 'number') {
-      lat = loc.lat;
-    } else if (typeof loc.latitude === 'number') {
-      lat = loc.latitude;
-    } else if (typeof loc.lat === 'string') {
-      const parsed = parseFloat(loc.lat);
-      if (!isNaN(parsed)) lat = parsed;
-    }
+    lat = parseCoordinate(loc.lat) ?? parseCoordinate(loc.latitude);
 
-    if (typeof loc.lng === 'number') {
-      lng = loc.lng;
-    } else if (typeof loc.longitude === 'number') {
-      lng = loc.longitude;
-    } else if (typeof loc.lng === 'string') {
-      const parsed = parseFloat(loc.lng);
-      if (!isNaN(parsed)) lng = parsed;
-    }
+    lng = parseCoordinate(loc.lng) ?? parseCoordinate(loc.longitude);
 
     // Support comma-separated coordinates string ("lat,lng" or "lat, lng")
     if ((lat === undefined || lng === undefined) && typeof loc.coordinates === 'string') {
-      const parts = loc.coordinates.split(',').map((s: string) => parseFloat(s.trim()));
-      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+      const parts = loc.coordinates.split(',').map(parseCoordinate);
+      if (parts.length === 2 && parts[0] !== undefined && parts[1] !== undefined) {
         lat = parts[0];
         lng = parts[1];
       }
@@ -70,8 +66,8 @@ export const extractValidLocations = (locations?: any): LocationWaypoint[] => {
     if (
       typeof lat === 'number' &&
       typeof lng === 'number' &&
-      !isNaN(lat) &&
-      !isNaN(lng) &&
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
       lat >= -90 &&
       lat <= 90 &&
       lng >= -180 &&

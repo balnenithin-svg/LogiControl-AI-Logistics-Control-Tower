@@ -142,13 +142,46 @@ export const TrackingView: React.FC<TrackingViewProps> = ({
   const validLocations = matchingMonitors
     .flatMap(m => extractValidLocations(m.locations))
     .sort((a, b) => {
-      const timeA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
-      const timeB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+      const timeA = a.timestamp ? Date.parse(a.timestamp) : Number.NaN;
+      const timeB = b.timestamp ? Date.parse(b.timestamp) : Number.NaN;
+      // Put samples with valid timestamps in chronological order. Invalid or missing
+      // timestamps remain after them and retain their relative order.
+      if (!Number.isFinite(timeA)) return Number.isFinite(timeB) ? 1 : 0;
+      if (!Number.isFinite(timeB)) return -1;
       return timeA - timeB;
     });
 
+  // The timeline must use the same complete, sorted waypoint history as the map.
+  // Choose the most recently updated monitor for row-level metadata such as operator.
+  const timelineMonitor = matchingMonitors.length > 0
+    ? {
+        ...matchingMonitors.reduce((latest, monitor) => {
+          const latestUpdatedAt = Date.parse(latest.updatedAt || latest.createdAt || '');
+          const monitorUpdatedAt = Date.parse(monitor.updatedAt || monitor.createdAt || '');
+          return Number.isFinite(monitorUpdatedAt) && (!Number.isFinite(latestUpdatedAt) || monitorUpdatedAt > latestUpdatedAt)
+            ? monitor
+            : latest;
+        }),
+        locations: validLocations
+      }
+    : null;
+
   const hasTelemetry = Boolean(matchingMonitors.length > 0 && validLocations.length > 0);
   const latestLocation = hasTelemetry ? validLocations[validLocations.length - 1] : null;
+  const isShipmentDelivered = Boolean(matchingOrder?.isDelivered || matchingOrder?.Delivered_at || matchingOrder?.status?.toLowerCase() === 'delivered');
+  const selectedWaypoint = activeWaypointIdx === null ? null : validLocations[activeWaypointIdx] || null;
+  const latestWaypointStatus = latestLocation?.event === 'delivered'
+    ? 'Delivered checkpoint'
+    : isShipmentDelivered
+    ? 'Shipment delivered'
+    : latestLocation?.event
+    ? latestLocation.event.replace(/_/g, ' ')
+    : 'GPS location recorded';
+  const formatTimestamp = (value?: string | null) => {
+    if (!value) return 'N/A';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? 'N/A' : date.toLocaleString();
+  };
 
   if (isLoading && ordersList.length === 0) {
     return (
@@ -349,7 +382,7 @@ export const TrackingView: React.FC<TrackingViewProps> = ({
           {matchingOrder && (
             <ShipmentTrackingTimeline
               order={matchingOrder}
-              monitor={matchingMonitors[0] || null}
+              monitor={timelineMonitor}
             />
           )}
 
@@ -395,9 +428,20 @@ export const TrackingView: React.FC<TrackingViewProps> = ({
                     {hasTelemetry && latestLocation?.address
                       ? latestLocation.address
                       : hasTelemetry
-                      ? 'Location in transit'
+                      ? latestLocation?.event === 'delivered'
+                        ? 'Delivery checkpoint'
+                        : isShipmentDelivered
+                        ? 'Delivery confirmed'
+                        : latestLocation?.event
+                        ? latestLocation.event.replace(/_/g, ' ')
+                        : 'GPS location recorded'
                       : 'No coordinates recorded'}
                   </p>
+                  {latestLocation && (
+                    <div className="text-[10px] text-slate-500 mt-0.5 capitalize">
+                      {latestWaypointStatus}
+                    </div>
+                  )}
                   <div className="text-[11px] text-slate-500 font-mono mt-1">
                     {latestLocation ? `${latestLocation.lat.toFixed(4)}, ${latestLocation.lng.toFixed(4)}` : 'N/A'}
                   </div>
@@ -439,28 +483,37 @@ export const TrackingView: React.FC<TrackingViewProps> = ({
 
                 <div className="p-2.5 rounded bg-slate-50 border border-slate-100 text-[11px] text-slate-500 space-y-1">
                   <div className="flex justify-between">
-                    <span>Record Created:</span>
+                    <span>Monitor Record Created:</span>
                     <span className="font-mono text-slate-700">
-                      {matchingMonitors[0]?.createdAt
-                        ? new Date(matchingMonitors[0].createdAt).toLocaleString()
-                        : matchingOrder?.createdAt
-                        ? new Date(matchingOrder.createdAt).toLocaleString()
-                        : 'N/A'}
+                      {formatTimestamp(timelineMonitor?.createdAt)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Last Updated:</span>
+                    <span>Monitor Record Updated:</span>
                     <span className="font-mono text-slate-700">
-                      {matchingMonitors[matchingMonitors.length - 1]?.updatedAt
-                        ? new Date(matchingMonitors[matchingMonitors.length - 1].updatedAt).toLocaleString()
-                        : matchingOrder?.updatedAt
-                        ? new Date(matchingOrder.updatedAt).toLocaleString()
-                        : 'N/A'}
+                      {formatTimestamp(timelineMonitor?.updatedAt)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Latest GPS Waypoint:</span>
+                    <span className="font-mono text-slate-700">
+                      {formatTimestamp(latestLocation?.timestamp)}
                     </span>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="bg-blue-50 border border-blue-100 rounded-lg px-3 py-2 text-xs text-blue-900">
+            <span className="font-semibold">Selected waypoint: </span>
+            {selectedWaypoint && activeWaypointIdx !== null ? (
+              <span>
+                #{activeWaypointIdx + 1} · {selectedWaypoint.address || selectedWaypoint.event?.replace(/_/g, ' ') || 'GPS sample'} · {selectedWaypoint.lat.toFixed(5)}, {selectedWaypoint.lng.toFixed(5)} · {formatTimestamp(selectedWaypoint.timestamp)}
+              </span>
+            ) : (
+              <span>No waypoint selected. Select a map marker or history row to inspect it.</span>
+            )}
           </div>
 
           {/* Location History Section */}
@@ -501,6 +554,12 @@ export const TrackingView: React.FC<TrackingViewProps> = ({
                   ) : (
                     validLocations.map((loc, idx) => {
                       const isSelected = activeWaypointIdx === idx;
+                      const isLatestWaypoint = idx === validLocations.length - 1;
+                      const eventStatus = loc.event === 'delivered'
+                        ? 'Delivered'
+                        : isLatestWaypoint && isShipmentDelivered
+                        ? 'Delivery confirmed'
+                        : loc.event?.replace(/_/g, ' ') || 'Transit';
                       return (
                         <tr
                           key={idx}
@@ -523,7 +582,7 @@ export const TrackingView: React.FC<TrackingViewProps> = ({
                           </td>
                           <td className="py-3 px-4">
                             <span className="uppercase text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">
-                              {loc.event?.replace('_', ' ') || 'Transit'}
+                              {eventStatus}
                             </span>
                           </td>
                           <td className="py-3 px-4 text-right font-mono text-slate-500">

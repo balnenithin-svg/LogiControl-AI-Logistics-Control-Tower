@@ -255,10 +255,10 @@ export const RealGeographicalMap: React.FC<RealGeographicalMapProps> = ({
         iconAnchor = [16, 32];
         iconHtml = `
           <div class="relative flex flex-col items-center group cursor-pointer">
-            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg ring-4 ring-emerald-400/40 border-2 border-white transition-transform hover:scale-110">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg ${isSelected ? 'ring-4 ring-amber-400' : 'ring-4 ring-emerald-400/40'} border-2 border-white transition-transform hover:scale-110">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
             </div>
-            <span class="mt-0.5 text-[9px] font-bold font-mono px-1.5 py-0.2 rounded bg-emerald-700 text-white shadow whitespace-nowrap uppercase tracking-wider">START #1</span>
+            <span class="mt-0.5 text-[9px] font-bold font-mono px-1.5 py-0.2 rounded ${isSelected ? 'bg-amber-500' : 'bg-emerald-700'} text-white shadow whitespace-nowrap uppercase tracking-wider">${isSelected ? 'SELECTED · ' : ''}START #1</span>
           </div>
         `;
       } else if (isEnd) {
@@ -268,12 +268,12 @@ export const RealGeographicalMap: React.FC<RealGeographicalMapProps> = ({
         iconHtml = `
           <div class="relative flex flex-col items-center group cursor-pointer">
             <div class="relative flex items-center justify-center">
-              <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xl ring-4 ring-blue-400/50 border-2 border-white z-10 transition-transform hover:scale-110">
+              <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xl ${isSelected ? 'ring-4 ring-amber-400' : 'ring-4 ring-blue-400/50'} border-2 border-white z-10 transition-transform hover:scale-110">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
               </div>
               <div class="absolute w-12 h-12 rounded-full bg-blue-400 animate-ping opacity-40 z-0"></div>
             </div>
-            <span class="mt-0.5 text-[9px] font-bold font-mono px-1.5 py-0.2 rounded bg-blue-700 text-white shadow whitespace-nowrap uppercase tracking-wider">LATEST #${idx + 1}</span>
+            <span class="mt-0.5 text-[9px] font-bold font-mono px-1.5 py-0.2 rounded ${isSelected ? 'bg-amber-500' : 'bg-blue-700'} text-white shadow whitespace-nowrap uppercase tracking-wider">${isSelected ? 'SELECTED · ' : ''}LATEST #${idx + 1}</span>
           </div>
         `;
       } else {
@@ -320,7 +320,7 @@ export const RealGeographicalMap: React.FC<RealGeographicalMapProps> = ({
           <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
             <span class="font-bold text-slate-900 flex items-center gap-1">
               <span class="w-2 h-2 rounded-full ${isStart ? 'bg-emerald-500' : isEnd ? 'bg-blue-500' : 'bg-slate-400'}"></span>
-              Waypoint #${idx + 1} ${isStart ? '(Origin)' : isEnd ? '(Latest)' : ''}
+              Waypoint #${idx + 1} ${isSelected ? '(Selected)' : isStart ? '(Origin)' : isEnd ? '(Latest)' : ''}
             </span>
             <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">
               ${eventLabel}
@@ -365,13 +365,16 @@ export const RealGeographicalMap: React.FC<RealGeographicalMapProps> = ({
       waypointMarkersRef.current.push(marker);
     });
 
-    // Auto-fit bounds to the shipment route
-    const bounds = L.latLngBounds(latLngs);
-    map.fitBounds(bounds, {
-      padding: [45, 45],
-      maxZoom: 16
-    });
-  }, [waypoints, hasTelemetry, showTraffic, orderId]);
+    // Auto-fit on initial route/data changes, but preserve the user's map view
+    // when selection changes and the marker layer is refreshed.
+    if (selectedWaypointIdx === null) {
+      const bounds = L.latLngBounds(latLngs);
+      map.fitBounds(bounds, {
+        padding: [45, 45],
+        maxZoom: 16
+      });
+    }
+  }, [waypoints, hasTelemetry, showTraffic, orderId, selectedWaypointIdx]);
 
   // 4. Render Logistics Hub / Depot Markers Layer
   useEffect(() => {
