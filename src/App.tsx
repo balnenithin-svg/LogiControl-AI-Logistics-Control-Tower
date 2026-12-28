@@ -28,6 +28,7 @@ import { SettingsView } from './components/views/SettingsView';
 import { AIAssistantModal } from './components/views/AIAssistantModal';
 import { UserManagementView } from './components/admin/UserManagementView';
 import { AccessRequestsView } from './components/admin/AccessRequestsView';
+import { AgentOperationsView } from './components/views/AgentOperationsView';
 
 import {
   DataCoRecord,
@@ -62,6 +63,7 @@ export type AppRoute =
   | 'tracking'
   | 'operations'
   | 'dispatcher'
+  | 'agent'
   | 'customers'
   | 'analytics'
   | 'reports'
@@ -79,6 +81,7 @@ export const PROTECTED_ROUTES: AppRoute[] = [
   'tracking',
   'operations',
   'dispatcher',
+  'agent',
   'customers',
   'analytics',
   'reports',
@@ -99,6 +102,7 @@ export const ROLE_PERMITTED_ROUTES: Record<UserRole, AppRoute[]> = {
     'tracking',
     'operations',
     'dispatcher',
+    'agent',
     'customers',
     'analytics',
     'reports',
@@ -112,6 +116,7 @@ export const ROLE_PERMITTED_ROUTES: Record<UserRole, AppRoute[]> = {
     'dashboard',
     'shipments',
     'tracking',
+    'agent',
     'operations',
     'analytics',
     'prediction',
@@ -126,6 +131,7 @@ export const ROLE_PERMITTED_ROUTES: Record<UserRole, AppRoute[]> = {
     'shipments',
     'tracking',
     'dispatcher',
+    'agent',
     'documents',
     'notifications',
     'reports',
@@ -172,6 +178,7 @@ const MainAppContent: React.FC = () => {
       if (hash === 'tracking') return 'tracking';
       if (hash === 'operations') return 'operations';
       if (hash === 'dispatcher') return 'dispatcher';
+      if (hash === 'agent') return 'agent';
       if (hash === 'customers') return 'customers';
       if (hash === 'analytics') return 'analytics';
       if (hash === 'reports') return 'reports';
@@ -605,6 +612,13 @@ const MainAppContent: React.FC = () => {
               onNavigateToNotifications={() => navigateTo('notifications')}
               searchFilter={searchQuery}
             />
+          </ErrorBoundary>
+        );
+
+      case 'agent':
+        return (
+          <ErrorBoundary moduleName="AgentOperationsView">
+            <AgentOperationsView />
           </ErrorBoundary>
         );
 
